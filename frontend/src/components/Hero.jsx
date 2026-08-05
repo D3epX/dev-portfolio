@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
 
 const Hero = ({ profile }) => {
-  const name = profile?.fullName || "BETTAYEB MOHAMED AIMEN";
+  const name = profile?.fullName || "Dahmane Yanes";
   const greeting = profile?.greeting || "Hello I'm";
-  const roleTitle = profile?.roleTitle || "Full Stack Developer & AI Engineer";
+  const roleTitle = profile?.roleTitle || "AI Engineer · Backend · NLP/LLM";
 
   return (
     <section className="relative min-h-[80vh] overflow-hidden bg-[#030712] px-6 py-16 text-white">

@@ -18,53 +18,72 @@ const usePortfolioData = () => {
 
     return {
       profile: {
-        fullName: "BETTAYEB MOHAMED AIMEN",
+        fullName: "Dahmane Yanes",
         greeting: "Hello I'm",
-        roleTitle: "Full Stack Developer & AI Engineer",
+        roleTitle: "AI Engineer · Backend · NLP/LLM",
         aboutMe:
-          "A Computer Science graduate from USTHB specializing in software engineering and AI, with hands-on experience building full-stack web applications, intelligent systems, and mobile solutions using Django, FastAPI, and React. Passionate about applied AI, NLP, and building scalable products that solve real-world problems.",
-        contactEmail: "maimen.bettayeb@gmail.com",
-        github: "https://github.com/itsbtb18",
-        linkedin: "https://www.linkedin.com/in/aymen-btb/",
-        whatsapp: "https://wa.me/qr/DAV3H42DC6Y6M1",
-        instagram: "https://www.instagram.com/btb.aymen/",
-        reddit: "https://www.reddit.com/user/aymenbtb/",
-        stackoverflow: "https://stackoverflow.com/users/32268713/bettayeb-mohamed-aimen",
-        // Use the about image as the hero poster/fallback until a dedicated hero cutout exists.
-        heroImageUrl: cloudUrl("hero-cutout_meijxo", "image"),
-        heroVideoUrl: cloudUrl("hero-bg-video_tyxaqc", "video"),
-        aboutPhotoUrl: cloudUrl("about-photo_p2hkwa", "image"),
+          "Computer Science Graduate and AI Engineer focused on production-grade NLP systems, LLM applications, and backend engineering. Experienced in building production-ready RAG systems, AI agents, multilingual conversational platforms, and scalable backend architectures — with deep hands-on use of PyTorch, React, and modern DevOps (Docker, Redis, PostgreSQL, Elasticsearch).",
+        contactEmail: "yanesdahmane77@gmail.com",
+        github: "https://github.com/D3epX",
+        linkedin: "https://linkedin.com/in/dahmane-yanes-1743802a4",
+        whatsapp: "https://wa.me/213783996974",
+        instagram: "",
+        reddit: "",
+        stackoverflow: "",
+        cvUrl: "/cv.pdf",
+        heroImageUrl: "/portrait.jpg",
+        heroVideoUrl: "",
+        aboutPhotoUrl: "/portrait.jpg",
       },
       experiences: [
         {
           id: 1,
-          role: "Web Developer (Freelance)",
-          company: "Freelance",
-          duration: "03/2024 - Present",
+          role: "AI Engineer Intern",
+          company: "SONATRACH",
+          duration: "06/2026 - 09/2026",
           highlights: [
-            "Designed and developed automated websites for clients, managing projects end-to-end.",
-            "Delivered custom web solutions independently, handling client communication and technical deployment.",
+            "Working on applied AI initiatives and backend systems for industrial energy workflows.",
+            "Collaborating with engineers to productionize data and AI pipelines.",
           ],
         },
         {
           id: 2,
-          role: "Intern",
-          company: "Algerian Academy of the Arabic Language (AALA)",
-          duration: "09/2025 - 01/2026",
+          role: "AI Engineer Intern",
+          company: "ZAD-AI",
+          duration: "07/2026 - 10/2026",
           highlights: [
-            "Led collaboration with a research team to design and deploy SANAD, a collaborative platform for Arabic NLP.",
-            "Contributed to backend development, intelligent module integration, and server installation.",
-            "Applied LLMs, RAG architectures, and deep learning techniques to improve interactivity.",
+            "Contributing to AI product development and intelligent backend services.",
+            "Shipping applied AI features end-to-end alongside the engineering team.",
           ],
         },
         {
           id: 3,
-          role: "Intern",
-          company: "Box Market",
-          duration: "06/2025 - 07/2025",
+          role: "Software Engineer (Research Platform Project)",
+          company: "Algerian Academy of the Arabic Language (AALA)",
+          duration: "2025 - Present",
           highlights: [
-            "Developed and deployed an automation and performance optimization project for processing Metro France card creation requests.",
+            "Built core AI and backend systems for a multilingual Arabic NLP research platform using Django and FastAPI.",
+            "Developed conversational AI workflows, autonomous scraping pipelines, retrieval systems, and deployment infrastructure.",
+            "Contributed to production deployment and maintenance using Docker, Redis, PostgreSQL, Elasticsearch, and Nginx.",
           ],
+        },
+      ],
+      achievements: [
+        {
+          id: 1,
+          title: "Micro Club Pink October Datathon & Hackathon",
+          subtitle: "Team Leader — ML & CV Healthcare Solutions",
+          year: "2025",
+          description:
+            "Led a team developing machine learning and computer vision solutions for healthcare tasks.",
+        },
+        {
+          id: 2,
+          title: "Micro Club Datathon",
+          subtitle: "Team Leader — NLP, CV & Data Science",
+          year: "2024",
+          description:
+            "Contributed to multiple projects across NLP, computer vision, and data science tracks.",
         },
       ],
       projects: [
@@ -300,45 +319,42 @@ const usePortfolioData = () => {
       skills: [
         {
           id: 1,
-          category: "Backend",
-          items: ["Python", "Django", "FastAPI", "Node.js", "Celery", "Redis"],
+          category: "Languages",
+          items: ["Python", "Java", "SQL", "C", "TypeScript"],
         },
         {
           id: 2,
-          category: "Frontend",
-          items: ["React", "HTML/CSS"],
+          category: "AI / NLP",
+          items: ["RAG", "Hybrid Retrieval", "BM25", "Reranking", "Embeddings", "LLM Integration", "Agents", "PyTorch", "TensorFlow", "Scikit-learn", "ML & DL"],
         },
         {
           id: 3,
+          category: "Backend",
+          items: ["Django", "FastAPI", "Spring Boot", "Celery", "REST APIs", "Microservices"],
+        },
+        {
+          id: 4,
+          category: "Frontend",
+          items: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+        },
+        {
+          id: 5,
           category: "DevOps & Infrastructure",
-          items: ["Docker", "Nginx", "Git/GitHub", "Microservices Architecture"],
+          items: ["Docker", "Nginx", "PostgreSQL", "Redis", "Elasticsearch", "Qdrant", "LanceDB", "Linux", "Git", "CI/CD"],
         },
       ],
       academicYears: [
         {
           id: 1,
-          year: "2021 - 2024",
-          title: "Bachelor's in Computer Science",
+          year: "2023 - 2026",
+          title: "B.Sc. in Computer Science",
           institution: "USTHB (University of Science and Technology Houari Boumediene)",
           description:
-            "Built a strong foundation in algorithms, software design, databases, and research-oriented software practices.",
+            "Software and Information Systems Engineering track, building a strong foundation in algorithms, software design, databases, and applied AI.",
           highlights: [
-            "Specialized in Software Engineering",
+            "Specialized in Software & Information Systems Engineering",
             "Hands-on projects in systems design",
             "Advanced coursework in AI and NLP",
-          ],
-        },
-        {
-          id: 2,
-          year: "2024 - Present",
-          title: "Co-Founder & Tech Lead",
-          institution: "ILMI",
-          description:
-            "Co-founded and led development of a multi-tenant school management SaaS platform, driving technology choices and product features.",
-          highlights: [
-            "Designed scalable backend and database systems",
-            "Integrated RAG-powered AI chatbot features",
-            "Managed frontend-backend integrations",
           ],
         },
       ],

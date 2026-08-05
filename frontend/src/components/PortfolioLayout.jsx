@@ -93,7 +93,7 @@ const PortfolioLayout = ({ profile, children, noPt = false }) => {
       <header className="fixed top-0 left-0 right-0 z-50 bg-transparent">
         <div className="mx-auto flex max-w-full items-center justify-between px-5 py-5">
           <Link to="/" className="text-2xl font-black tracking-[0.25em] font-display text-white">
-            BTB
+            DY
           </Link>
 
           {/* Desktop nav */}
@@ -148,25 +148,31 @@ const PortfolioLayout = ({ profile, children, noPt = false }) => {
       {/* Floating social links fixed on left side */}
       <aside className="fixed left-6 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-6 text-white/70 lg:flex items-center">
         <div className="w-[1px] h-12 bg-gradient-to-b from-transparent to-white/10 mb-2" />
-        <a href={profile?.github || "https://github.com/Aymen-btb"} target="_blank" rel="noreferrer" aria-label="GitHub" className="transition duration-300 hover:text-white hover:scale-110">
+        <a href={profile?.github || "https://github.com/D3epX"} target="_blank" rel="noreferrer" aria-label="GitHub" className="transition duration-300 hover:text-white hover:scale-110">
           <SocialIcon type="github" />
         </a>
-        <a href={profile?.linkedin || "https://linkedin.com/in/Aymen-btb"} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="transition duration-300 hover:text-white hover:scale-110">
+        <a href={profile?.linkedin || "https://linkedin.com/in/dahmane-yanes-1743802a4"} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="transition duration-300 hover:text-white hover:scale-110">
           <SocialIcon type="linkedin" />
         </a>
         <a href={profile?.whatsapp || "#"} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="transition duration-300 hover:text-white hover:scale-110">
           <SocialIcon type="whatsapp" />
         </a>
-        <a href={profile?.instagram || "#"} target="_blank" rel="noreferrer" aria-label="Instagram" className="transition duration-300 hover:text-white hover:scale-110">
+        {profile?.instagram ? (
+        <a href={profile?.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="transition duration-300 hover:text-white hover:scale-110">
           <SocialIcon type="instagram" />
         </a>
-        <a href={profile?.reddit || "#"} target="_blank" rel="noreferrer" aria-label="Reddit" className="transition duration-300 hover:text-white hover:scale-110">
+        ) : null}
+        {profile?.reddit ? (
+        <a href={profile?.reddit} target="_blank" rel="noreferrer" aria-label="Reddit" className="transition duration-300 hover:text-white hover:scale-110">
           <SocialIcon type="reddit" />
         </a>
-        <a href={profile?.stackoverflow || "#"} target="_blank" rel="noreferrer" aria-label="Stack Overflow" className="transition duration-300 hover:text-white hover:scale-110">
+        ) : null}
+        {profile?.stackoverflow ? (
+        <a href={profile?.stackoverflow} target="_blank" rel="noreferrer" aria-label="Stack Overflow" className="transition duration-300 hover:text-white hover:scale-110">
           <SocialIcon type="stackoverflow" />
         </a>
-        <a href={`mailto:${profile?.contactEmail || "maimen.bettayeb@gmail.com"}`} aria-label="Email" className="transition duration-300 hover:text-white hover:scale-110">
+        ) : null}
+        <a href={`mailto:${profile?.contactEmail || "yanesdahmane77@gmail.com"}`} aria-label="Email" className="transition duration-300 hover:text-white hover:scale-110">
           <SocialIcon type="email" />
         </a>
         <div className="w-[1px] h-12 bg-gradient-to-t from-transparent to-white/10 mt-2" />

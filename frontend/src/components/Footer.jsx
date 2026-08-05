@@ -1,5 +1,5 @@
 const Footer = ({ profile }) => {
-  const email = profile?.contactEmail || "maimen.bettayeb@gmail.com";
+  const email = profile?.contactEmail || "yanesdahmane77@gmail.com";
   const cvUrl = profile?.cvUrl || "#";
   const mailto = `mailto:${email}?subject=Project%20Inquiry&body=Hello%20${encodeURIComponent(
     profile?.fullName || "there"

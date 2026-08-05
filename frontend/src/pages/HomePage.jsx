@@ -78,7 +78,7 @@ const EmailButton = ({ email }) => {
 };
 
 const HomePage = ({ data }) => {
-  const { profile, experiences, projects, skills, academicYears = [] } = data;
+  const { profile, experiences, projects, skills, achievements = [], academicYears = [] } = data;
 
   return (
     <PortfolioLayout profile={profile} noPt={true}>
@@ -93,11 +93,11 @@ const HomePage = ({ data }) => {
               {profile.fullName}
             </h1>
             <div className="mt-3 text-2xl font-black uppercase leading-tight tracking-tight bg-gradient-to-r from-sky-400 via-violet-300 to-fuchsia-400 bg-clip-text text-transparent font-display">
-              Full Stack Developer<br />& AI Engineer
+              AI Engineer<br />& Backend Developer
             </div>
           </motion.div>
           <motion.img
-            src="https://res.cloudinary.com/dw3fctzln/image/upload/f_auto,q_auto/btb_ibrblj"
+            src="/portrait.jpg"
             alt={profile.fullName}
             initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.15 }}
             className="relative z-10 h-[50vh] w-auto object-contain object-bottom filter drop-shadow-[0_15px_40px_rgba(0,0,0,0.8)] select-none"
@@ -145,7 +145,7 @@ const HomePage = ({ data }) => {
           >
             <div className="absolute bottom-1/4 left-1/2 -translate-x-1/2 h-[600px] w-[600px] rounded-full bg-gradient-to-tr from-purple-600/30 to-sky-500/10 blur-[120px] pointer-events-none" />
             <motion.img
-              src="https://res.cloudinary.com/dw3fctzln/image/upload/f_auto,q_auto/btb_ibrblj"
+              src="/portrait.jpg"
               alt={profile.fullName}
               className="relative z-10 h-[92vh] max-h-[950px] w-auto object-contain object-bottom filter drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)] select-none cursor-pointer"
               whileHover={{ scale: 1.05, filter: "drop-shadow(0 0 50px rgba(56, 189, 248, 0.75))", transition: { duration: 0.3 } }}
@@ -159,9 +159,8 @@ const HomePage = ({ data }) => {
             <div>
               <p className="text-xs uppercase font-extrabold tracking-[0.3em] text-white/50">Role</p>
               <div className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-black uppercase leading-[1.1] tracking-tight bg-gradient-to-r lg:bg-gradient-to-l from-sky-400 via-violet-300 to-fuchsia-400 bg-clip-text text-transparent font-display">
-                <span className="block whitespace-nowrap">Full Stack</span>
-                <span className="block whitespace-nowrap">Developer</span>
-                <span className="block text-sky-300 whitespace-nowrap">& AI Engineer</span>
+                <span className="block whitespace-nowrap">AI Engineer</span>
+                <span className="block text-sky-300 whitespace-nowrap">& Backend</span>
               </div>
             </div>
           </motion.div>
@@ -195,13 +194,13 @@ const HomePage = ({ data }) => {
                 transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
               >
                 <p className="text-base sm:text-lg leading-relaxed text-white/75 font-sans">
-                  Hi, I'm Bettayeb Mohamed Aimen. I am a Full Stack Developer, AI Engineer, and a tech builder driven by the challenge of transforming complex data structures into elegant, scalable software products. My work exists at the intersection of robust backend architectures and intelligent processing systems. I specialize in building highly scalable web applications, designing multi-tenant SaaS ecosystems, and deploying practical applied AI solutions from scratch.
+                  Hi, I'm Dahmane Yanes. I am an AI Engineer and Computer Science graduate focused on production-grade NLP systems, LLM applications, and backend engineering. My work sits at the intersection of robust backend architectures and intelligent processing systems. I specialize in building production-ready RAG systems, AI agents, multilingual conversational platforms, and scalable backend services.
                 </p>
                 <p className="text-base sm:text-lg leading-relaxed text-white/75 font-sans">
-                  With a solid background in engineering and active freelance experience automating digital workflows for clients, I approach software with a single goal: turning complex, technical challenges into smooth, interactive user experiences.
+                  With hands-on experience across research platforms, hackathon teams, and applied AI internships, I approach software with a single goal: turning complex, technical challenges into working, production-grade products.
                 </p>
                 <p className="text-base sm:text-lg leading-relaxed text-white/75 font-sans">
-                  Currently pushing the boundaries of my tech stack and pursuing advanced studies in Information and Communication Engineering at UESTC in China, I am constantly exploring what's next in systems design, intelligent systems, and automated infrastructure.
+                  Currently studying Computer Science — Software and Information Systems Engineering at USTHB Algiers, I am constantly exploring what's next in NLP, applied AI, and automated infrastructure.
                 </p>
               </motion.div>
 
@@ -216,7 +215,7 @@ const HomePage = ({ data }) => {
               </motion.p>
             </div>
 
-            {/* Right: Massive Character PNG btb2_veheiq, centered with the description */}
+            {/* Right: portrait photo, centered with the description */}
             <motion.div
               className="flex justify-center lg:justify-end"
               initial={{ x: 30, opacity: 0 }}
@@ -229,8 +228,8 @@ const HomePage = ({ data }) => {
                 <div className="absolute inset-0 m-auto h-[380px] w-[380px] rounded-full bg-gradient-to-tr from-sky-500/20 to-purple-600/10 blur-[100px] pointer-events-none z-0" />
 
                 <motion.img
-                  src="https://res.cloudinary.com/dw3fctzln/image/upload/f_auto,q_auto/btb2_veheiq"
-                  alt="About Bettayeb Mohamed Aimen character"
+                  src="/portrait.jpg"
+                  alt="About Dahmane Yanes character"
                   className="relative z-10 w-full max-w-[360px] sm:max-w-[420px] md:max-w-[480px] object-contain filter drop-shadow-[0_20px_45px_rgba(0,0,0,0.7)] select-none pointer-events-auto cursor-pointer"
                   whileHover={{
                     scale: 1.05,
@@ -369,8 +368,39 @@ const HomePage = ({ data }) => {
         </div>
       </section>
 
-      <TechStackShowcase />
+      {/* Achievements Section */}
+      {achievements?.length > 0 && (
+        <section id="achievements" className="px-6 pt-24 lg:pt-28 pb-24 lg:pb-36 relative z-20">
+          <div className="mx-auto max-w-7xl">
+            <SectionHeading
+              eyebrow="Achievements"
+              title="Hackathons & leadership"
+              description="Team leadership roles and competitive data science milestones."
+            />
+            <div className="grid gap-6 md:grid-cols-2">
+              {achievements.map((achievement, index) => (
+                <motion.div
+                  key={achievement.id || index}
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.05 }}
+                  className="group relative overflow-hidden rounded-[1.8rem] border border-white/5 bg-white/5 p-6 backdrop-blur-md hover:border-sky-400/20 transition-all duration-300"
+                >
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-sky-400 bg-sky-400/10 px-2.5 py-1 rounded-full">
+                    {achievement.year}
+                  </span>
+                  <h3 className="mt-4 text-lg font-bold text-white font-display">{achievement.title}</h3>
+                  <p className="mt-1 text-xs text-sky-400/80">{achievement.subtitle}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-white/60 font-sans">{achievement.description}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
+      <TechStackShowcase />
       {/* Contact Section */}
       <section id="contact" className="px-6 pt-24 lg:pt-28 pb-24 lg:pb-36 relative z-20">
         <div className="mx-auto max-w-7xl rounded-[2.5rem] border border-white/5 bg-white/5 p-8 sm:p-12 backdrop-blur-md relative overflow-hidden">
@@ -416,7 +446,7 @@ const HomePage = ({ data }) => {
       {/* Footer */}
       <footer className="px-6 pb-12 pt-4">
         <div className="mx-auto max-w-7xl flex flex-col sm:flex-row justify-between gap-4 items-center border-t border-white/5 pt-8 text-[11px] font-bold uppercase tracking-[0.2em] text-white/30 font-display">
-          <div>© {new Date().getFullYear()} BETTAYEB MOHAMED AIMEN</div>
+          <div>© {new Date().getFullYear()} Dahmane Yanes</div>
           <div className="lowercase tracking-wider text-white/20">crafted with premium components</div>
         </div>
       </footer>
