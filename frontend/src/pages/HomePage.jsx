@@ -215,7 +215,7 @@ const HomePage = ({ data }) => {
               </motion.p>
             </div>
 
-            {/* Right: portrait photo, centered with the description */}
+            {/* Right: character image, centered with the description */}
             <motion.div
               className="flex justify-center lg:justify-end"
               initial={{ x: 30, opacity: 0 }}
