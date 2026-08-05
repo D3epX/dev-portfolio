@@ -31,9 +31,9 @@ const usePortfolioData = () => {
         reddit: "",
         stackoverflow: "",
         cvUrl: "/cv.pdf",
-        heroImageUrl: "/portrait.jpg",
-        heroVideoUrl: "",
-        aboutPhotoUrl: "/portrait.jpg",
+        heroImageUrl: cloudUrl("hero-cutout_meijxo", "image"),
+        heroVideoUrl: cloudUrl("hero-bg-video_tyxaqc", "video"),
+        aboutPhotoUrl: cloudUrl("about-photo_p2hkwa", "image"),
       },
       experiences: [
         {

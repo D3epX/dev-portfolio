@@ -97,7 +97,7 @@ const HomePage = ({ data }) => {
             </div>
           </motion.div>
           <motion.img
-            src="/portrait.jpg"
+            src="https://res.cloudinary.com/dw3fctzln/image/upload/f_auto,q_auto/btb_ibrblj"
             alt={profile.fullName}
             initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.15 }}
             className="relative z-10 h-[50vh] w-auto object-contain object-bottom filter drop-shadow-[0_15px_40px_rgba(0,0,0,0.8)] select-none"
@@ -145,7 +145,7 @@ const HomePage = ({ data }) => {
           >
             <div className="absolute bottom-1/4 left-1/2 -translate-x-1/2 h-[600px] w-[600px] rounded-full bg-gradient-to-tr from-purple-600/30 to-sky-500/10 blur-[120px] pointer-events-none" />
             <motion.img
-              src="/portrait.jpg"
+              src="https://res.cloudinary.com/dw3fctzln/image/upload/f_auto,q_auto/btb_ibrblj"
               alt={profile.fullName}
               className="relative z-10 h-[92vh] max-h-[950px] w-auto object-contain object-bottom filter drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)] select-none cursor-pointer"
               whileHover={{ scale: 1.05, filter: "drop-shadow(0 0 50px rgba(56, 189, 248, 0.75))", transition: { duration: 0.3 } }}
@@ -228,7 +228,7 @@ const HomePage = ({ data }) => {
                 <div className="absolute inset-0 m-auto h-[380px] w-[380px] rounded-full bg-gradient-to-tr from-sky-500/20 to-purple-600/10 blur-[100px] pointer-events-none z-0" />
 
                 <motion.img
-                  src="/portrait.jpg"
+                  src="https://res.cloudinary.com/dw3fctzln/image/upload/f_auto,q_auto/btb2_veheiq"
                   alt="About Dahmane Yanes character"
                   className="relative z-10 w-full max-w-[360px] sm:max-w-[420px] md:max-w-[480px] object-contain filter drop-shadow-[0_20px_45px_rgba(0,0,0,0.7)] select-none pointer-events-auto cursor-pointer"
                   whileHover={{
