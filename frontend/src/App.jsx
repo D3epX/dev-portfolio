@@ -1,39 +1,300 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { PortfolioDataProvider } from "./context/PortfolioDataContext";
-import { usePortfolioDataContext } from "./context/PortfolioDataContext";
-import HomePage from "./pages/HomePage";
-import ProjectDetailPage from "./pages/ProjectDetailPage";
-import ExperienceDetailPage from "./pages/ExperienceDetailPage";
-import NotFoundPage from "./pages/NotFoundPage";
-import CustomCursor from "./components/CustomCursor";
-import ErrorBoundary from "./components/ErrorBoundary";
-
-const AppRoutes = () => (
-  <>
-    <Routes>
-      <Route path="/" element={<HomePageWrapper />} />
-      <Route path="/projects/:id" element={<ProjectDetailPage />} />
-      <Route path="/experience/:id" element={<ExperienceDetailPage />} />
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
-  </>
-);
-
-const HomePageWrapper = () => {
-  const data = usePortfolioDataContext();
-
-  return <HomePage data={data} />;
-};
-
-const App = () => (
-  <PortfolioDataProvider>
-    <BrowserRouter>
-      <ErrorBoundary fallback={null}>
-        <CustomCursor />
-      </ErrorBoundary>
-      <AppRoutes />
-    </BrowserRouter>
-  </PortfolioDataProvider>
-);
-
-export default App;
+import React, { useState, useRef } from "react";
+import { github, projects, archive, roles } from "./work";
+const email = "mailto:yanesdahmane77@gmail.com";
+const file = (name) => "/folio/" + name + (name.includes(".") ? "" : ".webp");
+const photos = ["talk", "team"];
+const captions = ["Presenting retrieval results", "Team demonstration"];
+function Portrait() {
+  const [i, set] = useState(0);
+  return (
+    <figure>
+      <button
+        className="print"
+        onClick={() => set(1 - i)}
+        aria-label="Switch presentation photo"
+      >
+        <img src={file(photos[i])} alt={captions[i]} />
+        <svg aria-hidden="true" viewBox="0 0 100 100">
+          <defs>
+            <path
+              id="ring"
+              d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1 -74 0"
+            />
+          </defs>
+          <circle cx="50" cy="50" r="48" fill="#b84123" />
+          <circle cx="50" cy="50" r="29" fill="none" stroke="white" />
+          <text fontSize="10" fill="white" letterSpacing="1.7">
+            <textPath href="#ring" textLength="230">
+              ALGIERS • ALGERIA • ALGIERS • ALGERIA •{" "}
+            </textPath>
+          </text>
+          <path
+            fill="white"
+            d="M57 30a21 21 0 1 0 0 40 20 20 0 0 1 0-40M58 39l3 8h9l-7 5 3 9-8-5-7 5 3-9-7-5h9z"
+          />
+        </svg>
+      </button>
+      <figcaption>
+        <small>0{i + 1} / 02</small> {captions[i]}{" "}
+        <button onClick={() => set(1 - i)} aria-label="Next photo">
+          →
+        </button>
+      </figcaption>
+    </figure>
+  );
+}
+function Research() {
+  return (
+    <section id="research">
+      <h2>Research</h2>
+      <div className="paper">
+        <a href={file("poster.pdf")}>
+          <img
+            loading="lazy"
+            src={file("poster.png")}
+            alt="Open QCAI research poster"
+          />
+        </a>
+        <div>
+          <small>QCAI 2026　 /　 Accepted for presentation</small>
+          <h3>
+            A Multilingual Agentic RAG Framework with Faithfulness Verification
+            for Legal Advisory
+          </h3>
+          <p>
+            <strong>Dahmane Yanes</strong>, Bettayeb Med Aimen, Lamia Berkani
+          </p>
+          <p>
+            What happens when a model cites a real law that doesn’t answer the
+            question? We added a separate check that compares the answer with
+            the retrieved passages and rejects unsupported claims.
+          </p>
+          <p>
+            Across 210 multilingual queries, cosine reranking raised recall at
+            five from 0.511 to 1.000. Adding web fallback reduced it to 0.940.
+          </p>
+          <div className="links">
+            <a href={file("poster.pdf")}>Poster PDF ↗</a>
+            <a href={github + "/Agentic-Legal-RAG-DZ"}>Source code ↗</a>
+            <a href={github + "/RAG-EVAL"}>Evaluation tool ↗</a>
+          </div>
+          <details>
+            <summary>Compare retrieval results</summary>
+            <table>
+              <thead>
+                <tr>
+                  <th>Configuration</th>
+                  <th>P@5</th>
+                  <th>R@5</th>
+                  <th>MRR</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ["Hybrid baseline", "0.409", "0.511", "0.719"],
+                  ["Cosine reranker", "0.800", "1.000", "0.881"],
+                  ["Web fallback", "0.752", "0.940", "0.879"],
+                ].map((row) => (
+                  <tr key={row[0]}>
+                    {row.map((x) => (
+                      <td key={x}>{x}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+    </section>
+  );
+}
+function Work() {
+  const [all, expand] = useState(false),
+    [query, search] = useState(""),
+    [item, select] = useState(projects[0]),
+    [i, set] = useState(0);
+  const dialog = useRef(),
+    [title, type, media, body, stack, url] = item,
+    images = media.split(" ");
+  const move = (d) => set((j) => (j + d + images.length) % images.length);
+  const matches = archive.filter((row) =>
+    row.join(" ").toLowerCase().includes(query.trim().toLowerCase()),
+  );
+  return (
+    <section id="work">
+      <div className="heading">
+        <h2>{all ? "Project gallery" : "Selected work"}</h2>
+        <button onClick={() => expand(!all)}>
+          {all
+            ? "Show highlights −"
+            : "View all " + projects.length + " projects ↗"}
+        </button>
+      </div>
+      <div className="grid">
+        {projects.slice(0, all ? projects.length : 4).map((p) => (
+          <button
+            className="card"
+            key={p[0]}
+            onClick={() => {
+              select(p);
+              set(0);
+              dialog.current.showModal();
+              dialog.current.scrollTop = 0;
+            }}
+          >
+            <div>
+              <img loading="lazy" src={file(p[2].split(" ")[0])} alt="" />
+            </div>
+            <b>
+              {p[0]} <span>↗</span>
+            </b>
+            <em>{p[1]}</em>
+          </button>
+        ))}
+      </div>
+      <details>
+        <summary>More projects & experiments ({archive.length})</summary>
+        <input
+          type="search"
+          placeholder="Search projects or technologies"
+          aria-label="Search additional projects"
+          value={query}
+          onChange={(e) => search(e.target.value)}
+        />
+        {matches.map(([name, desc, repo]) => (
+          <div className="line" key={name}>
+            <strong>
+              {repo ? <a href={github + "/" + repo}>{name} ↗</a> : name}
+            </strong>
+            {desc}
+          </div>
+        ))}
+        {!matches.length && <p>No matches. Try “search” or “Python”.</p>}
+      </details>
+      <dialog
+        ref={dialog}
+        aria-label={title}
+        onClick={(e) => {
+          if (e.target === dialog.current) dialog.current.close();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") move(1);
+          if (e.key === "ArrowLeft") move(-1);
+        }}
+      >
+        <article>
+          <div className="heading">
+            <h2>{title}</h2>
+            <button
+              aria-label="Close project"
+              onClick={() => dialog.current.close()}
+            >
+              Close ×
+            </button>
+          </div>
+          <a href={file(images[i])} target="_blank" rel="noreferrer">
+            <img src={file(images[i])} alt={title + " screenshot " + (i + 1)} />
+          </a>
+          {images.length > 1 && (
+            <div className="controls">
+              <button aria-label="Previous screenshot" onClick={() => move(-1)}>
+                ←
+              </button>
+              <small aria-live="polite">
+                {i + 1} / {images.length}
+              </small>
+              <button aria-label="Next screenshot" onClick={() => move(1)}>
+                →
+              </button>
+            </div>
+          )}
+          <p>{body}</p>
+          <em>{stack}</em>
+          {url && (
+            <p>
+              <a href={url}>
+                {url.includes("github") ? "Source code" : "Visit Code-Rank"} ↗
+              </a>
+            </p>
+          )}
+        </article>
+      </dialog>
+    </section>
+  );
+}
+export default function App() {
+  return (
+    <>
+      <header>
+        <a href="#" aria-label="Home">
+          <img width="43" src={file("mark.svg")} alt="DY" />
+        </a>
+        <nav>
+          {["Work", "Research", "Experience"].map((s) => (
+            <a key={s} href={"#" + s.toLowerCase()}>
+              {s}
+            </a>
+          ))}
+        </nav>
+        <a className="contact" href={email}>
+          Get in touch ↗
+        </a>
+      </header>
+      <main>
+        <div className="hero">
+          <div>
+            <small>
+              <i /> Algiers, Algeria
+            </small>
+            <h1>
+              Dahmane <em>Yanes</em>
+            </h1>
+            <h4>AI Engineer & Full-Stack Developer</h4>
+            <p>
+              I build AI products at <a href="#experience">CAFC</a> and study
+              how language models use evidence across Arabic, French and
+              English. My <a href="#research">first-author paper</a>, accepted
+              for presentation at QCAI 2026, explores when a legal assistant
+              should decline to answer.
+            </p>
+            <div className="links">
+              <a className="primary" href={file("cv.pdf")}>
+                View CV ↗
+              </a>
+              <a href={github}>GitHub ↗</a>
+              <a href="https://linkedin.com/in/dahmane-yanes-1743802a4">
+                LinkedIn ↗
+              </a>
+            </div>
+          </div>
+          <Portrait />
+        </div>
+        <Work />
+        <Research />
+        <section id="experience">
+          <h2>Experience & education</h2>
+          {roles.map(([date, name, role, desc]) => (
+            <div className="line" key={name}>
+              <em>{date}</em>
+              <div>
+                <b>{name}</b>
+                <strong>{role}</strong>
+                <p>{desc}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+      </main>
+      <footer>
+        <h2>Get in touch</h2>
+        <p>
+          For client projects, research collaborations or graduate
+          opportunities, email me at
+        </p>
+        <a href={email}>yanesdahmane77@gmail.com ↗</a>
+        <a href="#">Back to top ↑</a>
+      </footer>
+    </>
+  );
+}

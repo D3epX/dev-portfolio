@@ -7,6 +7,7 @@ const frontendRoot = fileURLToPath(new URL(".", import.meta.url));
 export default defineConfig({
   root: frontendRoot,
   base: "./",
+  publicDir: "showcase",
   plugins: [react()],
   server: {
     host: "0.0.0.0",
