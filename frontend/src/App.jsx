@@ -13,7 +13,7 @@ function Portrait() {
         onClick={() => set(1 - i)}
         aria-label="Switch presentation photo"
       >
-        <img src={file(photos[i])} alt={captions[i]} />
+        <img key={i} src={file(photos[i])} alt={captions[i]} />
         <svg aria-hidden="true" viewBox="0 0 100 100">
           <defs>
             <path
@@ -21,7 +21,7 @@ function Portrait() {
               d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1 -74 0"
             />
           </defs>
-          <circle cx="50" cy="50" r="48" fill="#b84123" />
+          <circle cx="50" cy="50" r="48" fill="#111" />
           <circle cx="50" cy="50" r="29" fill="none" stroke="white" />
           <text fontSize="10" fill="white" letterSpacing="1.7">
             <textPath href="#ring" textLength="230">
@@ -45,7 +45,7 @@ function Portrait() {
 }
 function Research() {
   return (
-    <section id="research">
+    <section className="research">
       <h2>Research</h2>
       <div className="paper">
         <a href={file("poster.pdf")}>
@@ -122,7 +122,7 @@ function Work() {
     row.join(" ").toLowerCase().includes(query.trim().toLowerCase()),
   );
   return (
-    <section id="work">
+    <section className="work">
       <div className="heading">
         <h2>{all ? "Project gallery" : "Selected work"}</h2>
         <button onClick={() => expand(!all)}>
@@ -223,6 +223,79 @@ function Work() {
     </section>
   );
 }
+const labels = ["Projects", "Research", "Experience"];
+const ids = labels.map((label) => label.toLowerCase());
+const selected = () => Math.max(0, ids.indexOf(location.hash.slice(1)));
+function Folder({ children }) {
+  const [active, setActive] = useState(selected);
+  const folder = useRef(null);
+  React.useEffect(() => {
+    const sync = () => {
+      setActive(selected());
+      if (location.hash === "#work" || ids.includes(location.hash.slice(1)))
+        folder.current.scrollIntoView({ block: "start" });
+    };
+    if (location.hash) sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  function open(i) {
+    if (active === i) return;
+    history.pushState(null, "", "#" + ids[i]);
+    setActive(i);
+  }
+  function navigate(e) {
+    const next = {
+      ArrowRight: (active + 1) % 3,
+      ArrowLeft: (active + 2) % 3,
+      Home: 0,
+      End: 2,
+    }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    open(next);
+    document.getElementById(ids[next]).focus({ preventScroll: true });
+  }
+  return (
+    <div className="folder" ref={folder}>
+      <div
+        className="tabs"
+        role="tablist"
+        aria-label="Portfolio sections"
+        onKeyDown={navigate}
+      >
+        {labels.map((label, i) => (
+          <button
+            key={label}
+            role="tab"
+            id={ids[i]}
+            aria-selected={active === i}
+            aria-controls={"panel-" + ids[i]}
+            tabIndex={active === i ? 0 : -1}
+            onClick={() => open(i)}
+          >
+            <small aria-hidden="true">0{i + 1}</small>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="sleeve">
+        {children.map((child, i) => (
+          <div
+            role="tabpanel"
+            key={ids[i]}
+            id={"panel-" + ids[i]}
+            tabIndex={0}
+            aria-labelledby={ids[i]}
+            hidden={active !== i}
+          >
+            {child}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 export default function App() {
   return (
     <>
@@ -230,13 +303,6 @@ export default function App() {
         <a href="#" aria-label="Home">
           <img width="43" src={file("mark.svg")} alt="DY" />
         </a>
-        <nav>
-          {["Work", "Research", "Experience"].map((s) => (
-            <a key={s} href={"#" + s.toLowerCase()}>
-              {s}
-            </a>
-          ))}
-        </nav>
         <a className="contact" href={email}>
           Get in touch ↗
         </a>
@@ -270,21 +336,23 @@ export default function App() {
           </div>
           <Portrait />
         </div>
-        <Work />
-        <Research />
-        <section id="experience">
-          <h2>Experience & education</h2>
-          {roles.map(([date, name, role, desc]) => (
-            <div className="line" key={name}>
-              <em>{date}</em>
-              <div>
-                <b>{name}</b>
-                <strong>{role}</strong>
-                <p>{desc}</p>
+        <Folder>
+          <Work />
+          <Research />
+          <section>
+            <h2>Experience & education</h2>
+            {roles.map(([date, name, role, desc]) => (
+              <div className="line" key={name}>
+                <em>{date}</em>
+                <div>
+                  <b>{name}</b>
+                  <strong>{role}</strong>
+                  <p>{desc}</p>
+                </div>
               </div>
-            </div>
-          ))}
-        </section>
+            ))}
+          </section>
+        </Folder>
       </main>
       <footer>
         <h2>Get in touch</h2>
