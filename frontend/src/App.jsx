@@ -229,42 +229,9 @@ const selected = () => Math.max(0, ids.indexOf(location.hash.slice(1)));
 function Folder({ children }) {
   const [active, setActive] = useState(selected);
   const folder = useRef(null);
-  const [leaving, setLeaving] = useState(null);
-  const previous = useRef(active);
-  const sleeve = useRef(null);
-  const startHeight = useRef(0);
-  function switchTo(next) {
-    startHeight.current = sleeve.current.getBoundingClientRect().height;
-    setActive(next);
-  }
-  React.useLayoutEffect(() => {
-    if (leaving === null || leaving === active) return;
-    const el = sleeve.current;
-    const target = el.getBoundingClientRect().height;
-    const resize = el.animate(
-      [{ height: startHeight.current + "px" }, { height: target + "px" }],
-      {
-        duration: 610,
-        easing: "cubic-bezier(.35,0,.2,1)",
-      },
-    );
-    return () => resize.cancel();
-  }, [leaving, active]);
-  React.useLayoutEffect(() => {
-    if (previous.current === active) return;
-    const old = previous.current;
-    previous.current = active;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setLeaving(null);
-      return;
-    }
-    setLeaving(old);
-    const timer = window.setTimeout(() => setLeaving(null), 650);
-    return () => window.clearTimeout(timer);
-  }, [active]);
   React.useEffect(() => {
     const sync = () => {
-      switchTo(selected());
+      setActive(selected());
       if (location.hash === "#work" || ids.includes(location.hash.slice(1)))
         folder.current.scrollIntoView({ block: "start" });
     };
@@ -275,7 +242,7 @@ function Folder({ children }) {
   function open(i) {
     if (active === i) return;
     history.pushState(null, "", "#" + ids[i]);
-    switchTo(i);
+    setActive(i);
   }
   function navigate(e) {
     const next = {
@@ -312,7 +279,7 @@ function Folder({ children }) {
           </button>
         ))}
       </div>
-      <div className="sleeve" ref={sleeve}>
+      <div className="sleeve">
         {children.map((child, i) => (
           <div
             role="tabpanel"
@@ -320,16 +287,7 @@ function Folder({ children }) {
             id={"panel-" + ids[i]}
             tabIndex={0}
             aria-labelledby={ids[i]}
-            hidden={active !== i && leaving !== i}
-            aria-hidden={active !== i}
-            inert={active !== i ? "" : undefined}
-            className={
-              leaving === i
-                ? "turning"
-                : active === i && leaving !== null
-                  ? "revealed"
-                  : ""
-            }
+            hidden={active !== i}
           >
             {child}
           </div>
