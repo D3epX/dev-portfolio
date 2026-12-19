@@ -549,9 +549,6 @@ body {
   padding: clamp(18px, 3.3vw, 46px);
 }
 @media (prefers-reduced-motion: no-preference) {
-  [role="tabpanel"]:not([hidden]) section {
-    animation: unfile 0.48s cubic-bezier(0.2, 0.8, 0.25, 1);
-  }
   .print img {
     animation: unfile 0.5s ease-out;
   }
@@ -625,4 +622,170 @@ body {
     font-size: 12px;
   }
 }
-.tabs button { scroll-margin-top: 26px; }
+.tabs button {
+  scroll-margin-top: 26px;
+}
+.sleeve {
+  --inside: 19px 13px 13px;
+  padding: var(--inside);
+  isolation: isolate;
+  overflow: clip;
+}
+.tabs button {
+  transform-origin: bottom center;
+}
+.tabs button:active {
+  scale: 0.98;
+}
+@media (min-width: 851px) {
+  .folder {
+    position: relative;
+    padding-right: 52px;
+  }
+  .tabs {
+    position: absolute;
+    left: calc(100% - 58px);
+    top: 18px;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    align-items: flex-start;
+    width: 58px;
+  }
+  .tabs button,
+  .tabs button + button {
+    flex: none;
+    writing-mode: vertical-rl;
+    width: 58px;
+    height: 168px;
+    gap: 14px;
+    margin: 0 0 -7px;
+    padding: 0 0 8px 4px;
+    font-size: 14px;
+    transform: translateX(-7px);
+    transform-origin: left center;
+  }
+  .tabs button:before {
+    border-radius: 0 10px 10px 0;
+    clip-path: polygon(0 0, 90% 6%, 100% 9%, 100% 91%, 90% 94%, 0 100%);
+    background: linear-gradient(90deg, #999, #ddd 40%);
+  }
+  .tabs button:nth-child(2):before {
+    background: linear-gradient(90deg, #888, #ccc 40%);
+  }
+  .tabs button:hover {
+    transform: translateX(-1px) rotateY(-7deg);
+  }
+  .tabs button[aria-selected="true"] {
+    transform: translateX(0);
+  }
+  .tabs button[aria-selected="true"]:before {
+    background: #111;
+  }
+  .sleeve {
+    border-radius: 12px;
+    min-height: 530px;
+  }
+  .sleeve:before {
+    inset: 26px 8px 22px auto;
+    width: 15px;
+    height: auto;
+  }
+  .folder [role="tabpanel"] {
+    min-height: 500px;
+  }
+}
+@media (max-width: 720px) {
+  .sleeve {
+    --inside: 13px 6px 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .turning {
+    position: absolute;
+    inset: var(--inside);
+    z-index: 3;
+    pointer-events: none;
+    transform-origin: left top;
+    box-shadow: 12px 0 25px #0004;
+    animation: turn 530ms cubic-bezier(0.46, 0.04, 0.38, 1) both;
+  }
+  .turning:after,
+  .revealed:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      #0005,
+      transparent 35%,
+      #fff7 84%,
+      #0002
+    );
+    animation: crease 530ms ease-in-out both;
+  }
+  .revealed {
+    animation: settle 620ms cubic-bezier(0.22, 0.65, 0.25, 1) both;
+  }
+  .revealed:after {
+    background: linear-gradient(90deg, #0006, #0002);
+    animation: shade 580ms ease-out both;
+  }
+  @keyframes turn {
+    0% {
+      transform: perspective(5500px) rotateY(0);
+    }
+    26% {
+      transform: perspective(5500px) rotateY(-22deg) skewY(0.55deg);
+    }
+    100% {
+      transform: perspective(5500px) rotateY(-90deg);
+    }
+  }
+  @keyframes crease {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes shade {
+    0%,
+    15% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes settle {
+    0% {
+      transform: translate(1%, 8px) scale(0.98);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  @media (max-width: 850px) {
+    .turning {
+      animation-name: lift;
+      box-shadow: 0 12px 24px #0004;
+    }
+    .turning:after {
+      background: linear-gradient(#0005, transparent 35%, #fff7 84%, #0002);
+    }
+    @keyframes lift {
+      0% {
+        transform: perspective(5500px) rotateX(0);
+      }
+      26% {
+        transform: perspective(5500px) rotateX(-22deg);
+      }
+      100% {
+        transform: perspective(5500px) rotateX(-90deg);
+      }
+    }
+  }
+}
