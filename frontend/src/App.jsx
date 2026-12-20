@@ -223,7 +223,7 @@ function Work() {
     </section>
   );
 }
-const labels = ["Projects", "Research", "Experience"];
+const labels = ["Projects", "Research", "Experience", "Skills"];
 const ids = labels.map((label) => label.toLowerCase());
 const selected = () => Math.max(0, ids.indexOf(location.hash.slice(1)));
 function Folder({ children }) {
@@ -246,10 +246,10 @@ function Folder({ children }) {
   }
   function navigate(e) {
     const next = {
-      ArrowRight: (active + 1) % 3,
-      ArrowLeft: (active + 2) % 3,
+      ArrowRight: (active + 1) % ids.length,
+      ArrowLeft: (active + ids.length - 1) % ids.length,
       Home: 0,
-      End: 2,
+      End: ids.length - 1,
     }[e.key];
     if (next === undefined) return;
     e.preventDefault();
@@ -325,7 +325,14 @@ export default function App() {
               should decline to answer.
             </p>
             <div className="links">
-              <a className="primary" href={file("cv.pdf")}>
+              <a
+                className="primary"
+                href={file("cv.pdf")}
+                download="Dahmane-Yanes-CV.pdf"
+              >
+                Download CV ↓
+              </a>
+              <a href={file("cv.pdf")} target="_blank" rel="noreferrer">
                 View CV ↗
               </a>
               <a href={github}>GitHub ↗</a>
@@ -348,6 +355,51 @@ export default function App() {
                   <b>{name}</b>
                   <strong>{role}</strong>
                   <p>{desc}</p>
+                </div>
+              </div>
+            ))}
+            <div className="line">
+              <em>Dec 2026</em>
+              <div>
+                <b>IELTS Academic</b>
+                <strong>Overall band 6.5 · CEFR B2</strong>
+              </div>
+            </div>
+          </section>
+          <section>
+            <h2>Technical skills</h2>
+            {[
+              [
+                "AI & language",
+                "Python, PyTorch, TensorFlow, scikit-learn, Agno",
+                "At ZAD AI, I built search agents that gather evidence for feasibility studies.",
+              ],
+              [
+                "Search & evaluation",
+                "Hybrid retrieval, BM25, embeddings, reranking, Qdrant, Elasticsearch",
+                "For my QCAI research, I compared retrieval methods across 210 multilingual queries.",
+              ],
+              [
+                "Full-stack development",
+                "Django, FastAPI, TypeScript, React, Next.js, Java, Spring Boot",
+                "For Mascula Travel, I connected a public travel site with a CRM for inquiries and payments.",
+              ],
+              [
+                "Data & deployment",
+                "SQL, PostgreSQL, Redis, Celery, Docker, Linux, Nginx, Ollama",
+                "At SSPP, I built a multilingual assistant that runs on internal infrastructure.",
+              ],
+              [
+                "Document processing",
+                "Docling, OCR, LanceDB, Streamlit",
+                "I built a pipeline that preserves PDF structure and makes extracted passages searchable.",
+              ],
+            ].map(([area, tools, example]) => (
+              <div className="line" key={area}>
+                <strong>{area}</strong>
+                <div>
+                  {tools}
+                  <p>{example}</p>
                 </div>
               </div>
             ))}
