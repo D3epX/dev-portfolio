@@ -131,33 +131,39 @@ export const archive = [
 ];
 export const roles = [
   [
-    "Present",
+    "Oct 2026 – Present",
     "CAFC Consulting",
-    "AI Engineer & Full-Stack Developer",
-    "I work on Dars AI, a tutor that adapts practice to a learner’s answers, PHIRIS for digital strategy, and Compta Finance for accounting and document processing.",
+    "AI Engineer",
+    "I built Dars AI on the Hermes runtime, connecting the tutor’s session memory to a separate module that checks numerical answers and records progress in PostgreSQL. For Compta Finance, I compared OCR engines, prototyped invoice review in React and migrated accounting entries to PostgreSQL. For PHIRIS, I migrated profiles and access management from Supabase to Django and verified permissions and activity metrics.",
   ],
   [
-    "Jul – Oct 2026",
+    "Jun 21, 2026 – Sep 22, 2026",
+    "Sonatrach Services Para-Pétroliers Holding (SSPP)",
+    "AI Engineer Intern",
+    "I built a local document assistant using FastAPI, Ollama and Docker. It routes questions to full documents or selected passages and uses Phi-4 Mini and Gemma 4 E2B to summarize long files in Arabic, French and English. I also automated French letter drafting, reply tracking and the consolidation of subsidiary responses and Excel attachments.",
+  ],
+  [
+    "Jul 15, 2026 – Oct 15, 2026",
     "ZAD AI",
     "AI Engineer Intern",
-    "I built search agents in Agno that bring internal records and web evidence into ZAD Invest’s technical and financial feasibility studies.",
-  ],
-  [
-    "Jun – Sep 2026",
-    "Sonatrach · SSPP",
-    "AI Engineer Intern",
-    "I built a document assistant that runs entirely on the company’s infrastructure. It combines BM25 keyword search with BGE-M3 embeddings and uses local models through Ollama.",
+    "For ZAD Invest, I built a Python workflow with Agno, CAMPUS, Exa and Tavily to collect and validate data for 162 polymer grades. I designed a scaling architecture for five manufacturing processes. It represents each study as a graph of reusable tasks so a change in production assumptions only requires recalculating dependent results.",
   ],
   [
     "Oct 2025 – May 2026",
-    "Algerian Academy of the Arabic Language",
-    "AI Engineer · SANAD",
-    "I developed multilingual search, translation and document processing services, and built a pipeline to collect Arabic NLP resources from 198+ sources.",
+    "Algerian Academy of the Arabic Language (AALA)",
+    "AI Engineer (Research Platform Project)",
+    "I developed SANAD’s multilingual assistant, routing questions to legal texts, platform resources or uploaded documents. I combined hybrid retrieval with web search, built live search in Django and Elasticsearch, and added a FastAPI service for CV extraction. I also built tools for automated evaluation and human review of answers.",
+  ],
+  [
+    "Dec 2025 – Present",
+    "Micro Club",
+    "AI Manager and Friday AI Talks Manager",
+    "I lead weekly research paper discussions and host AI researchers and practitioners for Q&A sessions. I also led teams at the 2025 Pink October Datathon & Hackathon and the 2024 Micro Club Datathon.",
   ],
   [
     "2023 – 2026",
-    "USTHB, Algiers",
+    "University of Science and Technology Houari Boumediene (USTHB), Algiers",
     "B.Sc. in Computer Science",
-    "Software and Information Systems Engineering at the University of Science and Technology Houari Boumediene. I led Micro Club teams at the 2024 Datathon and 2025 Pink October healthcare hackathon.",
+    "Software and Information Systems Engineering",
   ],
 ];

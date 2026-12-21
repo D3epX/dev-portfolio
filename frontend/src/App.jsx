@@ -367,32 +367,47 @@ export default function App() {
             </div>
           </section>
           <section>
-            <h2>Technical skills</h2>
+            <h2>Research methods and technical skills</h2>
             {[
               [
-                "AI & language",
-                "Python, PyTorch, TensorFlow, scikit-learn, Agno",
-                "At ZAD AI, I built search agents that gather evidence for feasibility studies.",
+                "Information retrieval",
+                "BM25, BGE-M3 embeddings, reciprocal rank fusion, cosine reranking, Elasticsearch, Qdrant",
+                "For our QCAI study, we compared retrieval methods on 210 multilingual queries. Adding a cosine reranker raised mean reciprocal rank from 0.719 to 0.881.",
               ],
               [
-                "Search & evaluation",
-                "Hybrid retrieval, BM25, embeddings, reranking, Qdrant, Elasticsearch",
-                "For my QCAI research, I compared retrieval methods across 210 multilingual queries.",
+                "Multilingual NLP",
+                "Retrieval-augmented generation, answer verification, summarization, translation",
+                "I studied how to check claims in Arabic and French legal answers against the passages retrieved for each question.",
               ],
               [
-                "Full-stack development",
-                "Django, FastAPI, TypeScript, React, Next.js, Java, Spring Boot",
-                "For Mascula Travel, I connected a public travel site with a CRM for inquiries and payments.",
+                "Document analysis",
+                "OCR, Docling, Tesseract, RapidOCR, LanceDB, Streamlit",
+                "For Compta Finance, I compared Tesseract and RapidOCR on annotated invoices. I checked whether each engine preserved invoice numbers, dates and totals before assessing how those values mapped to accounting fields.",
               ],
               [
-                "Data & deployment",
-                "SQL, PostgreSQL, Redis, Celery, Docker, Linux, Nginx, Ollama",
-                "At SSPP, I built a multilingual assistant that runs on internal infrastructure.",
+                "Agent architecture",
+                "Agno, tool orchestration, evidence tracking, dependency graphs",
+                "At ZAD Invest, I built a search agent that verifies polymer grades against technical data sheets. In my final report, I proposed extending feasibility studies to new manufacturing processes by assembling reusable tasks and checking their dependencies before execution.",
               ],
               [
-                "Document processing",
-                "Docling, OCR, LanceDB, Streamlit",
-                "I built a pipeline that preserves PDF structure and makes extracted passages searchable.",
+                "Intelligent tutoring",
+                "Hermes, hybrid retrieval, conversational memory, automated assessment",
+                "For Dars AI, I separated reviewed course material, dialogue history and learner progress. The tutor selects exercises and hints while application code checks numerical answers and records progress.",
+              ],
+              [
+                "Machine learning",
+                "Python, PyTorch, TensorFlow, scikit-learn",
+                "In an independent study of DeepSeek, I examined expert routing, latent attention, FP8 quantization and multi-token prediction, then studied how group relative policy optimization shapes reasoning in R1-Zero.",
+              ],
+              [
+                "Research software",
+                "C, Java, SQL, Django, FastAPI, Spring Boot, JavaFX, TypeScript, React, Next.js",
+                "For PHIRIS, I planned a phased migration from Supabase to Django and PostgreSQL, tested identity imports and reconciled client activity metrics across systems.",
+              ],
+              [
+                "Data and deployment",
+                "PostgreSQL, Redis, Celery, Docker, Linux, Nginx, Git, Ollama",
+                "At SSPP, I built a local system for drafting letters and consolidating replies. When a dossier exceeded the model’s context window, the system summarized each subsidiary’s evidence separately before composing the final response.",
               ],
             ].map(([area, tools, example]) => (
               <div className="line" key={area}>
